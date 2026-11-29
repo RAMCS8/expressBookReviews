@@ -1,0 +1,2 @@
+curl.exe -X POST "http://localhost:5000/customer/login"
+{"message":"Username and password are required"}

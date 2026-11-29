@@ -1,0 +1,5 @@
+curl.exe -X GET "http://localhost:5000/review/1"
+{
+    "reviews": 300,
+    "ratings": 4.5
+}

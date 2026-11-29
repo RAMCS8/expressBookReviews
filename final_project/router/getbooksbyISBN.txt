@@ -1,0 +1,6 @@
+curl.exe -X GET http://localhost:5000/ISBN/1
+{
+    "author": "Chinua Achebe",
+    "title": "Things Fall Apart",
+    "reviews": {}
+}

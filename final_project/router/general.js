@@ -83,29 +83,24 @@ public_users.get('/author/:author', async function (req, res) {
   }
 });
 
-// Get all books based on title
-public_users.get('/title/:title',function (req, res) {
-  //Write your code here
+// Get all books based on title using async-await with axios
+public_users.get('/title/:title', async function (req, res) {
   const title = req.params.title.toLowerCase();
-  const matchingTitle = Object.values(books).filter(
-    book => book.title.toLowerCase() === title
-  );
 
-  if (matchingTitle.length === 0) {
-    return res.status(404).send(JSON.stringify({message: "Title not found"}));
+  try {
+    const response = await axios.get('http://localhost:5000/books-data');
+    const matchingBooks = Object.values(response.data).filter(
+      (book) => book.title.toLowerCase() === title
+    );
+
+    if (matchingBooks.length === 0) {
+      return res.status(404).json({ message: "Title not found" });
+    }
+
+    return res.status(200).send(JSON.stringify(matchingBooks, null, 4));
+  } catch (error) {
+    return res.status(500).json({ message: "Error fetching books by title", error: error.message });
   }
-
-  return res.status(200).send(JSON.stringify(matchingTitle, null, 4));
-});
-
-//  Get book review
-public_users.get('/review/:isbn',function (req, res) {
-  //Write your code here
-  const book = books[req.params.isbn];
-  if (book) {
-    return res.status(200).send(JSON.stringify(book.reviews, null, 4));
-  }
-  return res.status(404).json({message: "No Book found"});
 });
 
 module.exports.general = public_users;
